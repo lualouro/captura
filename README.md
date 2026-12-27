@@ -1,12 +1,12 @@
 <div align="center">
-  <img src=".github/assets/enquadre-logo.png" width="96" height="96" alt="enquadre logo">
-  <h1>enquadre for phones</h1>
+  <img src="mobile/icons/captura-512.png" width="96" height="96" alt="captura icon">
+  <h1>captura</h1>
   <p>annotate, redact and crop screenshots on your phone. free, offline and with no app store.</p>
   <p><a href="https://lualouro.github.io/enquadre/"><b>open the app</b></a> · <a href="README.es.md">español</a></p>
   <img src=".github/assets/phone-editor.png" width="300" alt="the editor on a phone, with an arrow, a blurred card number, a numbered step and a text with a background">
 </div>
 
-> this is an unofficial phone version of [enquadre](https://github.com/Microck/enquadre), the desktop screenshot tool made by [Microck](https://github.com/Microck). for windows, macos and linux, use [the original](https://enquadre.micr.dev/).
+> captura is based on [enquadre](https://github.com/Microck/enquadre), the desktop screenshot tool made by [Microck](https://github.com/Microck). it is a separate project for phones, not an official version. for windows, macos and linux, use [enquadre](https://enquadre.micr.dev/).
 
 ## install
 
@@ -14,7 +14,7 @@
 
 1. open [the app](https://lualouro.github.io/enquadre/) in chrome.
 2. in the ⋮ menu, choose **add to home screen** or **install app**.
-3. take a screenshot, tap **share** and pick **Enquadre**.
+3. take a screenshot, tap **share** and pick **Captura**.
 
 **iphone**
 
@@ -37,12 +37,12 @@ screenshots never leave the phone. there are no accounts, ads or tracking.
 
 ## what is in this repository
 
-the phone version is the [`mobile/`](mobile) folder, and [its readme](mobile/README.md) explains the code. everything else is the original desktop project, unchanged except for these front pages, their screenshot and one line in `.gitignore`.
+captura is the [`mobile/`](mobile) folder, and [its readme](mobile/README.md) explains the code. everything else is the original desktop project, unchanged except for these front pages, their screenshot and one line in `.gitignore`.
 
 ## credits and license
 
-enquadre is the work of [Microck](https://github.com/Microck/enquadre). the phone version takes its idea, its icons and the look of its arrows and steps from it.
+enquadre is the work of [Microck](https://github.com/Microck/enquadre). captura takes from it the idea, the tool icons and the look of the arrows and steps.
 
-the idea of the phone version and its usability proposals are by [lualouro](https://github.com/lualouro), from using it on a real phone. the code was written with ai (claude code).
+the idea of bringing it to phones and the usability proposals are by [lualouro](https://github.com/lualouro), from using it on a real phone. the code was written with ai (claude code).
 
 copyright (c) 2026 Microck for the original project. licensed, like the original, under the [GNU Affero General Public License, version 3 only](LICENSE). icons from [hugeicons](https://hugeicons.com) (mit).

@@ -37,17 +37,17 @@ const PHRASES = {
   'White': ['Blanco', 'Branco', 'Zuria', 'Blanc'],
   'Black': ['Negro', 'Negro', 'Beltza', 'Negre'],
   'Source code': ['Código fuente', 'Código fonte', 'Iturburu-kodea', 'Codi font'],
-  'Unofficial phone version of Enquadre.': [
-    'Versión no oficial de Enquadre para móvil.',
-    'Versión non oficial de Enquadre para móbil.',
-    'Enquadreren mugikorrerako bertsio ez-ofiziala.',
-    "Versió no oficial d'Enquadre per a mòbil.",
+  'Based on Enquadre, by Microck.': [
+    'Basada en Enquadre, de Microck.',
+    'Baseada en Enquadre, de Microck.',
+    'Microck-en Enquadre aplikazioan oinarritua.',
+    'Basada en Enquadre, de Microck.',
   ],
-  'Open a screenshot, or share one to Enquadre from your gallery.': [
-    'Abre una captura o compártela con Enquadre desde la galería.',
-    'Abre unha captura ou compártea con Enquadre desde a galería.',
-    'Ireki pantaila-argazki bat, edo partekatu Enquadre-rekin galeriatik.',
-    'Obre una captura o comparteix-la amb Enquadre des de la galeria.',
+  'Open a screenshot, or share one to this app from your gallery.': [
+    'Abre una captura o compártela con esta app desde la galería.',
+    'Abre unha captura ou compártea con esta app desde a galería.',
+    'Ireki pantaila-argazki bat, edo partekatu aplikazio honekin galeriatik.',
+    'Obre una captura o comparteix-la amb aquesta app des de la galeria.',
   ],
   'Open a screenshot, or paste one you copied.': [
     'Abre una captura o pega una que hayas copiado.',
@@ -55,17 +55,17 @@ const PHRASES = {
     'Ireki pantaila-argazki bat, edo itsatsi kopiatu duzun bat.',
     "Obre una captura o enganxa'n una que hagis copiat.",
   ],
-  'There is no image to paste. Copy a screenshot and allow Enquadre to paste it.': [
-    'No hay ninguna imagen que pegar. Copia una captura y permite que Enquadre la pegue.',
-    'Non hai ningunha imaxe que pegar. Copia unha captura e permite que Enquadre a pegue.',
-    'Ez dago itsasteko irudirik. Kopiatu pantaila-argazki bat eta utzi Enquadreri itsasten.',
-    "No hi ha cap imatge per enganxar. Copia una captura i permet que Enquadre l'enganxi.",
+  'There is no image to paste. Copy a screenshot and allow this app to paste it.': [
+    'No hay ninguna imagen que pegar. Copia una captura y permite que esta app la pegue.',
+    'Non hai ningunha imaxe que pegar. Copia unha captura e permite que esta app a pegue.',
+    'Ez dago itsasteko irudirik. Kopiatu pantaila-argazki bat eta utzi aplikazio honi itsasten.',
+    "No hi ha cap imatge per enganxar. Copia una captura i permet que aquesta app l'enganxi.",
   ],
-  'Your phone did not let Enquadre read that file. Share it to Enquadre from your gallery.': [
-    'El móvil no ha dejado que Enquadre lea ese archivo. Compártelo con Enquadre desde la galería.',
-    'O móbil non deixou que Enquadre lese ese ficheiro. Compárteo con Enquadre desde a galería.',
-    'Telefonoak ez dio Enquadreri fitxategi hori irakurtzen utzi. Partekatu Enquadre-rekin galeriatik.',
-    'El mòbil no ha deixat que Enquadre llegeixi aquest fitxer. Comparteix-lo amb Enquadre des de la galeria.',
+  'Your phone did not let this app read that file. Share it here from your gallery.': [
+    'El móvil no ha dejado que esta app lea ese archivo. Compártelo con ella desde la galería.',
+    'O móbil non deixou que esta app lese ese ficheiro. Compárteo con ela desde a galería.',
+    'Telefonoak ez dio aplikazio honi fitxategi hori irakurtzen utzi. Partekatu berarekin galeriatik.',
+    'El mòbil no ha deixat que aquesta app llegeixi aquest fitxer. Comparteix-lo amb ella des de la galeria.',
   ],
   'That file could not be opened. Choose a PNG, JPEG or WebP image.': [
     'No se ha podido abrir ese archivo. Elige una imagen PNG, JPEG o WebP.',
