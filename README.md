@@ -2,7 +2,7 @@
   <img src="mobile/icons/captura-512.png" width="96" height="96" alt="captura icon">
   <h1>captura</h1>
   <p>annotate, redact and crop screenshots on your phone. free, offline and with no app store.</p>
-  <p><a href="https://lualouro.github.io/enquadre/"><b>open the app</b></a> · <a href="README.es.md">español</a></p>
+  <p><a href="https://lualouro.github.io/captura/"><b>open the app</b></a> · <a href="README.es.md">español</a></p>
   <img src=".github/assets/phone-editor.png" width="300" alt="the editor on a phone, with an arrow, a blurred card number, a numbered step and a text with a background">
 </div>
 
@@ -12,13 +12,13 @@
 
 **android**
 
-1. open [the app](https://lualouro.github.io/enquadre/) in chrome.
+1. open [the app](https://lualouro.github.io/captura/) in chrome.
 2. in the ⋮ menu, choose **add to home screen** or **install app**.
 3. take a screenshot, tap **share** and pick **Captura**.
 
 **iphone**
 
-1. open [the app](https://lualouro.github.io/enquadre/) in safari.
+1. open [the app](https://lualouro.github.io/captura/) in safari.
 2. tap the share button and choose **add to home screen**.
 3. open the app and tap **open**, or copy a screenshot and tap **paste**.
 

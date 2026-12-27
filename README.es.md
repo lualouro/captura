@@ -2,7 +2,7 @@
   <img src="mobile/icons/captura-512.png" width="96" height="96" alt="Icono de Captura">
   <h1>Captura</h1>
   <p>Anota, tapa datos y recorta capturas en el móvil. Gratis, sin conexión y sin tiendas de aplicaciones.</p>
-  <p><a href="https://lualouro.github.io/enquadre/"><b>Abrir la app</b></a> · <a href="README.md">English</a></p>
+  <p><a href="https://lualouro.github.io/captura/"><b>Abrir la app</b></a> · <a href="README.md">English</a></p>
   <img src=".github/assets/phone-editor.png" width="300" alt="El editor en un móvil, con una flecha, un número de tarjeta desenfocado, un paso numerado y un texto con fondo">
 </div>
 
@@ -12,13 +12,13 @@
 
 **Android**
 
-1. Abre [la app](https://lualouro.github.io/enquadre/) en Chrome.
+1. Abre [la app](https://lualouro.github.io/captura/) en Chrome.
 2. En el menú ⋮, elige **Añadir a pantalla de inicio** o **Instalar aplicación**.
 3. Haz una captura, pulsa **Compartir** y elige **Captura**.
 
 **iPhone**
 
-1. Abre [la app](https://lualouro.github.io/enquadre/) en Safari.
+1. Abre [la app](https://lualouro.github.io/captura/) en Safari.
 2. Pulsa el botón de compartir y elige **Añadir a pantalla de inicio**.
 3. Abre la app y pulsa **Abrir**, o copia una captura y pulsa **Pegar**.
 
