@@ -14,9 +14,10 @@ const isIos = 'standalone' in navigator; // Only Apple's browsers have this prop
 let image;
 // Every version of the document, { crop, marks }, oldest first. Versions never change once added.
 let versions = [];
-// What the finger is doing: { start, update, grabbed, version }. `update` turns the finger's
+// What the finger is doing: { start, update, grabbed, version, canDelete }. `update` turns the finger's
 // position into a new version, which is only a preview until the finger lifts.
 let gesture;
+let lastOpened; // The file chosen last, which can still be loading.
 let typing; // The text being written: { mark, index }, with its position in `marks`.
 let selected; // Position in `marks` of the arrow or text that a new color or background changes.
 
@@ -59,22 +60,26 @@ function showError(text, error) {
 }
 
 async function open(blob) {
+  lastOpened = blob;
   let bytes;
+  let decoded;
   try {
     bytes = await blob.arrayBuffer(); // A copy, because Android can take back access to the file.
   } catch (error) {
     return showError('Your phone did not let Enquadre read that file. Share it to Enquadre from your gallery.', error);
   }
   try {
-    image = await decodeImage(new Blob([bytes]));
+    decoded = await decodeImage(new Blob([bytes]));
   } catch (error) {
     return showError('That file could not be opened. Choose a PNG, JPEG or WebP image.', error);
   }
+  if (blob !== lastOpened) return;
+  image = decoded;
   versions = [{ crop: wholeImage(), marks: [] }];
-  selected = undefined;
+  gesture = typing = selected = undefined;
   message.hidden = true;
-  canvas.hidden = save.disabled = share.disabled = false;
-  redraw();
+  canvas.hidden = save.disabled = share.disabled = cropReset.disabled = false;
+  showControls();
 }
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
@@ -220,19 +225,22 @@ canvas.onpointerdown = (event) => {
   gesture = { start, ...(isCropping() ? startCrop(start) : startMark(start)) };
   gesture.version = gesture.update(start);
   redraw();
+  // A mark that was already under the trash has to leave it first.
+  gesture.canDelete = !isOverTrash(event);
 };
 
 canvas.onpointermove = (event) => {
   if (!gesture || !event.isPrimary) return;
   gesture.version = gesture.update(pointAt(event));
-  trash.classList.toggle('active', isOverTrash(event));
+  gesture.canDelete ||= !isOverTrash(event);
+  trash.classList.toggle('active', gesture.canDelete && isOverTrash(event));
   redraw();
 };
 
 canvas.onpointerup = (event) => {
   if (!gesture || !event.isPrimary) return;
-  const { start, update, grabbed } = gesture;
-  const deleted = grabbed && isOverTrash(event);
+  const { start, update, grabbed, canDelete } = gesture;
+  const deleted = grabbed && canDelete && isOverTrash(event);
   const end = pointAt(event);
   const version = update(end);
   const isTap = Math.hypot(end.x - start.x, end.y - start.y) < 6 * pixelSize();
@@ -374,12 +382,13 @@ paste.onclick = async () => {
   }
 };
 
-// sw.js leaves a shared screenshot here. Take it and delete it, so no copy stays behind.
+// sw.js leaves shared screenshots here. Take the last one and delete them, so no copy stays behind.
 async function openShared() {
   const cache = await caches.open('shared');
-  const shared = await cache.match('shared-image');
-  if (!shared) return;
-  await cache.delete('shared-image');
+  const keys = await cache.keys();
+  if (!keys.length) return;
+  const shared = await cache.match(keys.at(-1));
+  await Promise.all(keys.map((key) => cache.delete(key)));
   open(await shared.blob());
 }
 

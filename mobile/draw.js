@@ -94,6 +94,7 @@ export function findHandle(crop, point, reach) {
 export function findMark(canvas, image, marks, point, reach) {
   const ctx = canvas.getContext('2d');
   ctx.resetTransform();
+  ctx.setLineDash([]); // drawSelection leaves dashes, and a touch could fall between them.
   ctx.lineWidth = reach * 2;
   return marks.findLast((mark) => {
     const outline = outlineOf(ctx, mark, strokeOf(image));
