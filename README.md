@@ -1,13 +1,13 @@
-# enquadre for phones
+# captura
 
 an installable web page that annotates screenshots on android and ios, with no app store and no build step.
 
-- **android:** open the page in chrome and choose **install app**. then take a screenshot, tap **share** and pick **enquadre**.
+- **android:** open the page in chrome and choose **install app**. then take a screenshot, tap **share** and pick **Captura**.
 - **ios:** open the page in safari and choose **add to home screen**. ios does not let web apps receive shared images, so tap **open**, or copy the screenshot and tap **paste**.
 
 ## opening it after every ios screenshot
 
-the shortcuts app can copy each new screenshot and open enquadre, where **paste** is the only tap left. nobody has tried these steps on an iphone yet, and the names may differ slightly.
+the shortcuts app can copy each new screenshot and open captura, where **paste** is the only tap left. nobody has tried these steps on an iphone yet, and the names may differ slightly.
 
 1. in shortcuts, create a shortcut and add the trigger **when a screenshot is saved** (ios 27). turn off its notification.
 2. add **get latest screenshots**, with a count of 1.
