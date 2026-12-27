@@ -9,35 +9,48 @@ export function inkOn(color) {
   return r * 0.299 + g * 0.587 + b * 0.114 > 140 ? '#1c1c1e' : '#ffffff';
 }
 
-// Splits the text into lines no wider than `mark.width`. `mark.to` is where the first one starts.
+// Splits the text into lines no wider than `mark.width`, between words when possible. `mark.to` is where the first one starts.
 export function layoutText(ctx, mark, stroke) {
   const size = stroke * 5.2;
   const lineHeight = size * 1.35;
   const { x: left, y: top } = mark.to;
+  const limit = left + mark.width;
   const pieces = [];
   let x = left;
   let y = top;
   let right = left;
   let afterSpace = false;
 
+  const startLine = () => {
+    x = left;
+    y += lineHeight;
+  };
+
   for (const run of mark.text) {
     const font = `${run.italic ? 'italic' : ''} ${run.bold ? 700 : 400} ${size}px ${FONTS[mark.style]}`;
     ctx.font = font;
     // Line breaks, spaces and words, one by one.
     for (const [piece] of run.text.matchAll(/\n|[^\S\n]+|\S+/g)) {
-      const width = ctx.measureText(piece).width;
+      if (piece === '\n') {
+        startLine();
+        afterSpace = false;
+        continue;
+      }
       const isSpace = !piece.trim();
-      const wraps = afterSpace && !isSpace && x + width > left + mark.width;
-      if (wraps) pieces.pop(); // The space where the line breaks.
-      if (wraps || piece === '\n') {
-        x = left;
-        y += lineHeight;
+      const fits = () => isSpace || x + ctx.measureText(piece).width <= limit;
+      if (!fits() && afterSpace) {
+        pieces.pop(); // The space where the line breaks.
+        startLine();
       }
       afterSpace = isSpace;
-      if (piece === '\n') continue;
-      pieces.push({ text: piece, font, x, y, width, underline: run.underline });
-      x += width;
-      if (!isSpace) right = Math.max(right, x);
+      // A word that is longer than a line, such as a web address, breaks at any letter.
+      for (const text of fits() ? [piece] : piece) {
+        const { width } = ctx.measureText(text);
+        if (!isSpace && x > left && x + width > limit) startLine();
+        pieces.push({ text, font, x, y, width, underline: run.underline });
+        x += width;
+        if (!isSpace) right = Math.max(right, x);
+      }
     }
   }
 
