@@ -1,6 +1,6 @@
 {
-  "name": "Enquadre",
-  "short_name": "Enquadre",
+  "name": "Captura",
+  "short_name": "Captura",
   "description": "Annotate, redact and crop screenshots on your phone. Works offline.",
   "id": "./",
   "start_url": "./",
@@ -9,8 +9,8 @@
   "background_color": "#18181b",
   "theme_color": "#18181b",
   "icons": [
-    { "src": "icons/app-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icons/captura-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/captura-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ],
   "share_target": {
     "action": "./share",

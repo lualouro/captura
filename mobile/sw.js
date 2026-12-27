@@ -1,7 +1,7 @@
 // Receives screenshots from the phone's share menu and keeps the app working offline.
 
 const APP_FILES = [
-  './', 'style.css', 'manifest.webmanifest', 'icons/app-192.png',
+  './', 'style.css', 'manifest.webmanifest', 'icons/captura-192.png',
   ...['app', 'color', 'decode', 'draw', 'hold-menu', 'redact', 'text', 'text-entry', 'translate'].map((name) => `${name}.js`),
   ...[
     'arrow', 'arrow-hand', 'black', 'blur', 'crop', 'delete', 'download', 'redact', 'redo', 'step', 'text-sans',

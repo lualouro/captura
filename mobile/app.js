@@ -66,7 +66,7 @@ async function open(blob) {
   try {
     bytes = await blob.arrayBuffer(); // A copy, because Android can take back access to the file.
   } catch (error) {
-    return showError('Your phone did not let Enquadre read that file. Share it to Enquadre from your gallery.', error);
+    return showError('Your phone did not let this app read that file. Share it here from your gallery.', error);
   }
   try {
     decoded = await decodeImage(new Blob([bytes]));
@@ -341,7 +341,7 @@ async function exportFile() {
   const output = document.createElement('canvas');
   render(output, image, current().marks, current().crop);
   const blob = await new Promise((resolve) => output.toBlob(resolve));
-  return new File([blob], `enquadre-${Date.now()}.png`, { type: 'image/png' });
+  return new File([blob], `captura-${Date.now()}.png`, { type: 'image/png' });
 }
 
 function download(png) {
@@ -378,7 +378,7 @@ paste.onclick = async () => {
     const [item] = await navigator.clipboard.read();
     open(await item.getType(item.types.find((type) => type.startsWith('image/'))));
   } catch (error) {
-    showError('There is no image to paste. Copy a screenshot and allow Enquadre to paste it.', error);
+    showError('There is no image to paste. Copy a screenshot and allow this app to paste it.', error);
   }
 };
 
