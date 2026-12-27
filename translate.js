@@ -36,6 +36,13 @@ const PHRASES = {
   'Blue': ['Azul', 'Azul', 'Urdina', 'Blau'],
   'White': ['Blanco', 'Branco', 'Zuria', 'Blanc'],
   'Black': ['Negro', 'Negro', 'Beltza', 'Negre'],
+  'Source code': ['Código fuente', 'Código fonte', 'Iturburu-kodea', 'Codi font'],
+  'Unofficial phone version of Enquadre.': [
+    'Versión no oficial de Enquadre para móvil.',
+    'Versión non oficial de Enquadre para móbil.',
+    'Enquadreren mugikorrerako bertsio ez-ofiziala.',
+    "Versió no oficial d'Enquadre per a mòbil.",
+  ],
   'Open a screenshot, or share one to Enquadre from your gallery.': [
     'Abre una captura o compártela con Enquadre desde la galería.',
     'Abre unha captura ou compártea con Enquadre desde a galería.',
